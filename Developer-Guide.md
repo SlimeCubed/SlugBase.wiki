@@ -52,7 +52,7 @@ The `CustomSaveState` has some members you can override to add your own data to 
 - `LoadPermanent`: Load saved values that will not be reverted on death.
 
 ## Resources
-Resources, such as images for scenes, are read from files by default. For more information on how they are formatted, see the [File Formats]() guide.
+Resources, such as images for scenes, are read from files by default. For more information on how they are formatted, see the [File Formats](https://github.com/SlimeCubed/SlugBase/wiki/File-Formats) guide.
 You can change how these resources are loaded by overriding a handful of virtual fields on `SlugBaseCharacter`:
 - `GetResource`: Change how the resource stream is acquired, such as loading from embedded resources.
 - `BuildScene`: Change how scenes are loaded, if they must vary from the default format.
