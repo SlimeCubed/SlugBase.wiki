@@ -31,7 +31,9 @@ Boolean properties that only have an effect when they are true are also called "
 	?"marky": <number: The y position of the mark of communication on the slugcat select screen>,
 	?"glowx": <number: The x position of the neuron glow on the slugcat select screen>,
 	?"glowy": <number: The y position of the neuron glow on the slugcat select screen>,
-	?"slugcatdepth": <number: The depth of the slugcat on the select screen, used for positioning the mark and glow>
+	?"slugcatdepth": <number: The depth of the slugcat on the select screen, used for positioning the mark and glow>,
+	?"selectmenux": <number: The x offset of this scene when it is shown on the select menu>,
+	?"selectmenuy": <number: The y offset of this scene when it is shown on the select menu>
 }
 ```
 
