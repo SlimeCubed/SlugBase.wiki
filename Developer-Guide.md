@@ -59,3 +59,8 @@ You can change how these resources are loaded by overriding a handful of virtual
 - `HasScene`: Change how a scene's existence is checked for.
 - `BuildSlideshow`: Change how slideshows are loaded, if they must vary from the default format.
 - `HasSlideshow`: Change how a slideshow's existence is checked for.
+
+Menu illustrations can be loaded from a SlugBase character's resources by setting the scene folder to "SlugBase Resources" and the image name to "PlayerName\Folder\AnotherFolder\Image.png". For example, to load an image called "MyImage.png" from the character "ExampleSlugcat":
+```csharp
+new Menu.MenuIllustration(menu, owner, "SlugBase Resources", "ExampleSlugcat\\MyImage.png", pos, true, false);
+```
