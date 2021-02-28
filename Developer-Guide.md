@@ -42,6 +42,7 @@ Some character-specific visuals can be changed be overriding members of `SlugBas
 - `DisplayName`: Change this character's name when displayed to the user.
 - `Description`: Change this character's description on the select screen.
 - `SlugcatColor`: Change this character's color in-game and on the UI.
+- `SlugcatEyeColor`: Change this character's eye color in-game.
 
 ## Saves
 The core of a SlugBase character's save file is the `CustomSaveState` class. You may add information on to this by inheriting from `CustomSaveState`, then overriding `SlugBaseCharacter.CreateNewSave` to instantiate your new class.
