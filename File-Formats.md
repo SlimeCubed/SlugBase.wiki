@@ -47,15 +47,15 @@ If "idledepths" is unspecified, then the depth of each image in the scene will b
 	"y": <number: The y position of the bottom left of this image>,
 	"depth": <number: The depth of this image>,
 
-    ?"alpha": <number: This image's opacity from 0 to 1>,
-    ?"crisp": <bool: True to disable antialiasing for this image>,
-    ?"flatmode": <bool: True if this image should only appear in flat mode, and others should be hidden>,
-    ?"shader": <string: The name of the shader to use for this image>,
+	?"alpha": <number: This image's opacity from 0 to 1>,
+	?"crisp": <bool: True to disable antialiasing for this image>,
+	?"flatmode": <bool: True if this image should only appear in flat mode, and others should be hidden>,
+	?"shader": <string: The name of the shader to use for this image>,
 
-    ?"mark": <boolean: True if this image only appears on the select screen when the player has the mark>,
-    ?"glow": <boolean: True if this image only appears on the select screen when the player has the glow>,
+	?"mark": <boolean: True if this image only appears on the select screen when the player has the mark>,
+	?"glow": <boolean: True if this image only appears on the select screen when the player has the glow>,
 
-    ?"fade": <number: The alpha to fade to when the map is opened on the shelter screen>
+	?"fade": <number: The alpha to fade to when the map is opened on the shelter screen>
 
 	?"alphakeys": [
 		<number: The time of this keyframe from 0 to 1>,
