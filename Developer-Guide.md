@@ -36,6 +36,7 @@ Most character-dependent gameplay changes are customizable through virtual membe
 - `HasDreams`: Change whether or not dreams appear for this character.
 
 Any other gameplay changes can be made manually, such as through hooks. Any changes made this way should be enabled in your mod's override of `SlugBaseCharacter.Enable` and disabled in your mod's override of `SlugBaseCharacter.Disable`. If a change must be applied before the `RainWorldGame` instance is created, then your changes may be applied in `SlugBaseCharacter.Prepare`.
+Instead of using `Enable` and `Disable`, you can check if your modifications should be applied using `SlugBaseCharacter.Enabled`.
 
 ## Display
 Some character-specific visuals can be changed be overriding members of `SlugBaseCharacter`:
