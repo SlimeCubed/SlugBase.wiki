@@ -66,3 +66,7 @@ Menu illustrations can be loaded from a SlugBase character's resources by settin
 ```csharp
 new Menu.MenuIllustration(menu, owner, "SlugBase Resources", "ExampleSlugcat\\MyImage.png", pos, true, false);
 ```
+
+## Other Useful Members
+- `ArenaAdditions.GetSelectedArenaCharacter`: Returns a `PlayerDescriptor` that represents the character that will be used in arena mode.
+- `SlugBaseCharacter.WorldCharacter`: Returns the slugcat index used for the world, such as placed object filters and creature spawns. A value of `0` copies Survivor's world, `1` copies Monk's, and `2` copies Hunter's.
