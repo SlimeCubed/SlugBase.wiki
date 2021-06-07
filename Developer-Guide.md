@@ -9,7 +9,7 @@ public class MySlugcat : SlugBaseCharacter
 {
     public MySlugcat() : base("My Slugcat", FormatVersion.V1, 0) {}
 
-    public override string Description => "My slugcat's description."
+    public override string Description => "My slugcat's description.";
 
     protected override void Disable() {}
     protected override void Enable() {}
