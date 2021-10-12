@@ -26,7 +26,7 @@ After it is registered, a new character called "My Slugcat" will appear on the s
 Most character-dependent gameplay changes are customizable through virtual members of `SlugBaseCharacter`:
 
 - `StartRoom`: Change where the player starts in a new game.
-- `GetStats`: Change the player's speed, combat skills, etc.
+- `GetStats`: Change the player's speed, combat skills, etc. Changes made to `SlugcatStats.maxFood` and `SlugcatStats.foodToHibernate` may not show up on the select menu, so `GetFoodMeter` should be overridden instead.
 - `GetFoodMeter`: Change the amount of food used while sleeping and the maximum amount of food stored.
 - `CanEatMeat`: Change whether or not the player can eat most creatures.
 - `QuarterFood`: Change whether or not the player receives 1/4th the food from non-meat sources.
