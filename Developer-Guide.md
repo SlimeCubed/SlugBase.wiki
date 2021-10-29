@@ -52,6 +52,7 @@ The `CustomSaveState` has some members you can override to add your own data to 
 - `Load`: Load saved values.
 - `SavePermanent`: Add values to be saved that will not be reverted on death.
 - `LoadPermanent`: Load saved values that will not be reverted on death.
+
 `SlugBaseEx` also contains some helper methods related to saves:
 - `TryGetSave`: Retrieve a `SaveState`. This is an extension method of `Player` and `RainWorldGame`.
 
