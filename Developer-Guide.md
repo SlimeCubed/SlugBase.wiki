@@ -52,6 +52,13 @@ The `CustomSaveState` has some members you can override to add your own data to 
 - `Load`: Load saved values.
 - `SavePermanent`: Add values to be saved that will not be reverted on death.
 - `LoadPermanent`: Load saved values that will not be reverted on death.
+`SlugBaseEx` also contains some helper methods related to saves:
+- `TryGetSave`: Retrieve a `SaveState`. This is an extension method of `Player` and `RainWorldGame`.
+
+Data saved using `CustomSaveState` will be cleared when starting a new game. If you need information to carry over between resets you can use the following:
+- `SaveManager.GetGlobalData`: Gets a dictionary that persists between sessions until the save slot is reset.
+- `SaveManager.GetCharacterData`: Functions similarly to `GetGlobalData` but returns a unique dictionary for each unique string passed in.
+- `SaveManager.WriteDataToDisk`: Save the updated dictionaries immediately. This is only useful if you really want to stop save scumming, since the dictionaries are automatically saved whenever the game saves normally.
 
 ## Resources
 Resources, such as images for scenes, are read from files by default. For more information on how they are formatted, see the [File Formats](https://github.com/SlimeCubed/SlugBase/wiki/File-Formats) guide.
