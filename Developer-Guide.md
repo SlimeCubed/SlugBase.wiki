@@ -78,3 +78,47 @@ new Menu.MenuIllustration(menu, owner, "SlugBase Resources", "ExampleSlugcat\\My
 ## Other Useful Members
 - `ArenaAdditions.GetSelectedArenaCharacter`: Returns a `PlayerDescriptor` that represents the character that will be used in arena mode.
 - `SlugBaseCharacter.WorldCharacter`: Returns the slugcat index used for the world, such as placed object filters and creature spawns. A value of `0` copies Survivor's world, `1` copies Monk's, and `2` copies Hunter's.
+
+# Region Maker Guide
+
+## Filtering Creature Spawns
+SlugBase allows you to filter creature spawns based on the active character. Character filters can be either whitelists and blacklists. Whitelists are made of a comma-separated list of character names inside of square brackets (e.g. `[Name1, Name2, ...]`). Blacklists are the same, but have an exclamation mark before each name (e.g. `[!Name1, !Name2, ...]`). **Don't mix and match names with and without exclamation marks.** Names with exclamation marks will be ignored and a warning will be logged each time spawns are loaded.
+
+Filters in world files **may only be applied to lines in the "CREATURES" section**. Filters may be placed at the start of a line, but after the vanilla filter. They may also be placed somewhere after the creature name separated by ` : `. Filters at the start will cause the line to be discarded if SlugBase is not installed, while filters at the end will be keep.
+
+Ex: Add another cicada to SU_B02 for the SlugBase character "Sprinter". Note that this is placed at the start, making the spawn not appear if SlugBase isn't installed.
+```
+[Sprinter]SU_B02 : 4-CicadaA
+```
+
+Ex: Add another cicada to SU_B02 for all characters except Sprinter and Example. Note that this is placed at the end, making the spawn still appear if SlugBase isn't installed.
+```
+SU_B02 : 4-CicadaA : [!Sprinter, !Example]
+```
+
+Ex: Add another cicada to SU_B02 for Survivor, but not Sprinter (who normally uses Survivor's spawns).
+```
+(0)SU_B02 : 4-CicadaA : [!Sprinter]
+```
+
+Ex: Add another cicada to SU_B02 for Monk, Hunter, and Sprinter. If you put both an index filter (using parenthesis) and name filter (using square brackets) on a line, both must pass for the line to be kept. If you need the line to be kept if either pass, just add two separate lines, each with a filter.
+```
+(1,2)SU_B02 : 4-CicadaA
+[Sprinter]SU_B02 : 4-CicadaA
+```
+
+## Changing Existing Spawns With CRS
+Custom Regions Support allows you to change spawns in existing regions through the `_REMOVECRS` feature. This may be combined with SlugBase's filters to change spawns in vanilla regions without modifying the game's files. **CRS removes lines before SlugBase applies its filters**, so you must unconditionally remove the line, then add it back later if your filters match.
+
+Ex: Remove the cicadas in SU_B02 for Sprinter.
+```
+SU_B02_REMOVECRS : 4-CicadaB, 5-CicadaB
+SU_B02 : 4-CicadaB, 5-CicadaB : [!Sprinter]
+```
+
+Ex: Replace the cicadas in SU_B02 with noodleflies for Sprinter and Example.
+```
+SU_B02_REMOVECRS : 4-CicadaB, 5-CicadaB
+SU_B02 : 4-CicadaB, 5-CicadaB : [!Sprinter, !Example]
+[Sprinter, Example]SU_B02 : 4-BigNeedleWorm, 5-SmallNeedleWorm-3
+```
