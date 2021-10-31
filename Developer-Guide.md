@@ -107,20 +107,17 @@ Ex: Add another cicada to SU_B02 for Monk, Hunter, and Sprinter. If you put both
 [Sprinter]SU_B02 : 4-CicadaA
 ```
 
-## Changing Existing Spawns With CRS
-Custom Regions Support allows you to change spawns in existing regions through the `_REMOVECRS` feature. This may be combined with SlugBase's filters to change spawns in vanilla regions without modifying the game's files. **CRS removes lines before SlugBase applies its filters**, so you must unconditionally remove the line, then add it back later if your filters match.
+## Changing Existing Spawns
+Existing spawns may be replaced by appending `_REPLACE` to the room name. Using `None` instead of a creature type will clear the den. Multiple lines marked with `_REPLACE` can be applied to the same den. The original contents will be removed and all replacement spawns will share the den.
 
 Ex: Remove the cicadas in SU_B02 for Sprinter.
 ```
-SU_B02_REMOVECRS : 4-CicadaB, 5-CicadaB
-SU_B02 : 4-CicadaB, 5-CicadaB : [!Sprinter]
+[Sprinter]SU_B02_REPLACE : 4-None, 5-None
 ```
 
 Ex: Replace the cicadas in SU_B02 with noodleflies for Sprinter and Example.
 ```
-SU_B02_REMOVECRS : 4-CicadaB, 5-CicadaB
-SU_B02 : 4-CicadaB, 5-CicadaB : [!Sprinter, !Example]
-[Sprinter, Example]SU_B02 : 4-BigNeedleWorm, 5-SmallNeedleWorm-3
+[Sprinter, Example]SU_B02_REPLACE : 4-BigNeedleWorm, 5-SmallNeedleWorm-3
 ```
 
 ## Filtering Placed Objects
