@@ -122,3 +122,8 @@ SU_B02_REMOVECRS : 4-CicadaB, 5-CicadaB
 SU_B02 : 4-CicadaB, 5-CicadaB : [!Sprinter, !Example]
 [Sprinter, Example]SU_B02 : 4-BigNeedleWorm, 5-SmallNeedleWorm-3
 ```
+
+## Filtering Placed Objects
+SlugBase also allows you to filter placed objects depending on which character you are playing as. The Filter placed object will have another button per character you have installed. When the button is white, the filter acts as normal. When it is green and has a `+` before the name, the objects in the filter will remain active for that character. When it is red and has a `-` before the name, the objects in the filter will be disabled for that character.
+
+The filters are saved in a file alongside each room called `ROOMNAME_Settings_SlugBase.txt` so that they will not interfere with the game if SlugBase is not installed.
