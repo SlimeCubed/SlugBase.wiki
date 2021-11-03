@@ -84,7 +84,7 @@ new Menu.MenuIllustration(menu, owner, "SlugBase Resources", "ExampleSlugcat\\My
 ## Filtering Creature Spawns
 SlugBase allows you to filter creature spawns based on the active character. Character filters can be either whitelists and blacklists. Whitelists are made of a comma-separated list of character names inside of square brackets (e.g. `[Name1, Name2, ...]`). Blacklists are the same, but have an exclamation mark before each name (e.g. `[!Name1, !Name2, ...]`). **Don't mix and match names with and without exclamation marks.** Names with exclamation marks will be ignored and a warning will be logged each time spawns are loaded.
 
-Filters in world files **may only be applied to lines in the "CREATURES" section**. Filters may be placed at the start of a line, but after the vanilla filter. They may also be placed somewhere after the creature name separated by ` : `. Filters at the start will cause the line to be discarded if SlugBase is not installed, while filters at the end will be keep.
+Filters in world files **may only be applied to lines in the "CREATURES" section**. Filters may be placed at the start of a line, but after the vanilla filter. They may also be placed somewhere after the creature name separated by ` : `. Filters at the start will cause the line to be discarded if SlugBase is not installed, while filters at the end will be keep. **Use filters at the start whenever possible**. End-of-line filters may be discarded if another region adds creatures to the same den through CRS.
 
 Ex: Add another cicada to SU_B02 for the SlugBase character "Sprinter". Note that this is placed at the start, making the spawn not appear if SlugBase isn't installed.
 ```
