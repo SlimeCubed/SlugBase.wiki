@@ -7,7 +7,7 @@ Here is a simple example with only abstract members implemented:
 ```csharp
 public class MySlugcat : SlugBaseCharacter
 {
-    public MySlugcat() : base("My Slugcat", FormatVersion.V1, 0) {}
+    public MySlugcat() : base("My Slugcat", FormatVersion.V1, 0, true) {}
 
     public override string Description => "My slugcat's description.";
 
@@ -20,7 +20,7 @@ public class MySlugcat : SlugBaseCharacter
 ```csharp
 PlayerManager.RegisterCharacter(new MySlugcat());
 ```
-After it is registered, a new character called "My Slugcat" will appear on the select screen. It will copy the Survivor's world, as indicated by the 0 in `base("My Slugcat", FormatVersion.V1, 0)`.
+After it is registered, a new character called "My Slugcat" will appear on the select screen. It will copy the Survivor's world, as indicated by the 0 in `base("My Slugcat", FormatVersion.V1, 0, true)`.
 
 ## Gameplay
 Most character-dependent gameplay changes are customizable through virtual members of `SlugBaseCharacter`:
@@ -35,8 +35,13 @@ Most character-dependent gameplay changes are customizable through virtual membe
 - `CanSkipTempleGuards`: Change whether or not the temple guards are affected by flashbangs.
 - `HasDreams`: Change whether or not dreams appear for this character.
 
-Any other gameplay changes can be made manually, such as through hooks. Any changes made this way should be enabled in your mod's override of `SlugBaseCharacter.Enable` and disabled in your mod's override of `SlugBaseCharacter.Disable`. If a change must be applied before the `RainWorldGame` instance is created, then your changes may be applied in `SlugBaseCharacter.Prepare`.
+Any other gameplay changes can be made manually, such as through hooks. Any changes made this way should be enabled in your mod's override of `SlugBaseCharacter.Enable` and disabled in your mod's override of `SlugBaseCharacter.Disable`. If a change must be applied before the `RainWorldGame` instance is created then it may be done in `SlugBaseCharacter.Prepare`.
 Instead of using `Enable` and `Disable`, you can check if your modifications should be applied using `SlugBaseCharacter.Enabled`.
+
+## Upgrading from v1.1.X
+`SlugBaseCharacter`s in versions below 1.2.0 only support having one character active at a time. Versions at or above 1.2.0 may mix and match any combination of vanilla and modded slugcats via other mods such as Jolly Coop. Characters that support this are called multi-instance. Firstly, to mark your character as multi-instance, pass `true` to the `multiInstance` parameter of your `SlugBaseCharacter`'s constructor. Next, you must change your hooks to only affect `Player`s that are an instance of your character. Some methods are provided for this:
+- `SlugBaseCharacter.IsMe(Player player)`: Check if the given player is an instance of this character.
+- `SlugBaseCharacter.IsMe(RainWorldGame game)`: Check if the given game was started from this character's save file.
 
 ## Display
 Some character-specific visuals can be changed be overriding members of `SlugBaseCharacter`:
